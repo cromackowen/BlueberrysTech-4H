@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blueberry's Tech 2.0 — Browser-Tool & Developer Workspace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" hidden></div>
+
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Workspace Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 1 9 9"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </span>
+          <div class="brand-text">
+            <span class="brand-title">Blueberry's Tech</span>
+            <span class="brand-badge">v2.0</span>
+          </div>
+        </div>
+        <button id="sidebar-close" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">Workspace</div>
+        <button class="nav-item active" data-view="overview" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+          <span>Overview</span>
+        </button>
+
+        <button class="nav-item" data-view="ai-assistant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          <span>AI Assistant</span>
+        </button>
+
+        <div class="nav-group-label">Developer Tools</div>
+        <button class="nav-item" data-view="script-studio">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span>Script Studio</span>
+        </button>
+
+        <button class="nav-item" data-view="bookmarklets">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>Bookmarklets</span>
+        </button>
+
+        <button class="nav-item" data-view="web-lab">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>Web Lab</span>
+        </button>
+
+        <div class="nav-group-label">Focus &amp; Play</div>
+        <button class="nav-item" data-view="games">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="6" width="20" height="12" rx="3"></rect>
+            <line x1="6" y1="12" x2="10" y2="12"></line>
+            <line x1="8" y1="10" x2="8" y2="14"></line>
+            <circle cx="15" cy="11" r="1"></circle>
+            <circle cx="18" cy="13" r="1"></circle>
+          </svg>
+          <span>Games</span>
+        </button>
+
+        <button class="nav-item" data-view="utilities">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <polyline points="12 7 12 12 15 15"></polyline>
+          </svg>
+          <span>Utilities</span>
+        </button>
+
+        <div class="nav-group-label">System</div>
+        <button class="nav-item" data-view="settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill">
+          <span class="status-dot green"></span>
+          <span>Static / Client-Only</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-container">
+      <!-- Top Breadcrumb & Controls Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-toggle" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <span class="breadcrumb-root">Blueberry's Tech 2.0</span>
+            <span class="breadcrumb-sep">/</span>
+            <span id="breadcrumb-current" class="breadcrumb-current">Overview</span>
+          </nav>
+        </div>
+
+        <div class="topbar-right">
+          <button id="theme-toggle" class="btn btn-secondary btn-sm" aria-label="Toggle color theme">
+            <span id="theme-icon" aria-hidden="true">☀</span>
+            <span id="theme-label">Light Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dynamic Content -->
+      <main id="main-content" class="content-area">
+
+        <!-- 1. OVERVIEW DASHBOARD -->
+        <section id="view-overview" class="view-section active" aria-labelledby="heading-overview">
+          <div class="hero-card">
+            <div class="hero-content">
+              <span class="eyebrow">Personal Developer Hub</span>
+              <h1 id="heading-overview">Welcome to Blueberry's Tech 2.0</h1>
+              <p class="hero-subtitle">
+                A zero-dependency, browser-native workspace for drafting scripts, testing public HTTPS endpoints, running accessibility bookmarklets, and staying focused. Everything runs locally in your browser.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="script-studio">Open Script Studio</button>
+                <button class="btn btn-secondary" data-goto="web-lab">Launch Web Lab</button>
+              </div>
+            </div>
+            <div class="hero-status-panel">
+              <div class="status-row">
+                <span class="status-label">Deployment Mode</span>
+                <span class="badge badge-green">GitHub Pages Static</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">Saved Snippets</span>
+                <span id="overview-snippet-count" class="status-value">0</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">AI Backend Status</span>
+                <span class="badge badge-amber">Local Composer Only</span>
+              </div>
+              <div class="status-row">
+                <span class="status-label">Storage Scope</span>
+                <span class="status-value">This Browser Only</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2>Quick Access</h2>
+            <p class="section-desc">Jump directly into any workspace module.</p>
+          </div>
+
+          <div class="card-grid three-col">
+            <article class="card interactive-card" data-goto="script-studio" tabindex="0" role="button">
+              <div class="card-icon accent-blue">JS</div>
+              <h3>Script Studio</h3>
+              <p>Draft, organize, and copy JavaScript snippets with local browser persistence. Safe non-executing editor.</p>
+            </article>
+
+            <article class="card interactive-card" data-goto="web-lab" tabindex="0" role="button">
+              <div class="card-icon accent-purple">API</div>
+              <h3>Web Lab</h3>
+              <p>Inspect public HTTPS GET endpoints, measure response timing, and diagnose CORS headers.</p>
+            </article>
+
+            <article class="card interactive-card" data-goto="bookmarklets" tabindex="0" role="button">
+              <div class="card-icon accent-green">BM</div>
+              <h3>Bookmarklets Library</h3>
+              <p>Audited page-reading and layout-inspection helpers with step-by-step installation guides.</p>
+            </article>
+
+            <article class="card interactive-card" data-goto="ai-assistant" tabindex="0" role="button">
+              <div class="card-icon accent-purple">AI</div>
+              <h3>AI Prompt Composer</h3>
+              <p>Structure prompts locally with templates and view architecture docs for connecting a serverless proxy.</p>
+            </article>
+
+            <article class="card interactive-card" data-goto="utilities" tabindex="0" role="button">
+              <div class="card-icon accent-blue">UT</div>
+              <h3>Utilities</h3>
+              <p>Live word/character/line counter and a distraction-free Pomodoro focus timer.</p>
+            </article>
+
+            <article class="card interactive-card" data-goto="games" tabindex="0" role="button">
+              <div class="card-icon accent-green">GM</div>
+              <h3>Mini-Games</h3>
+              <p>Take a quick mental reset with Memory Matrix or Reflex Target right in the browser.</p>
+            </article>
+          </div>
+
+          <div class="section-header">
+            <h2>Recently Added Tools &amp; Architecture Notes</h2>
+          </div>
+
+          <div class="card-grid two-col">
+            <div class="card">
+              <div class="card-header-inline">
+                <h3>v2.0 Release Highlights</h3>
+                <span class="badge badge-blue">Updated</span>
+              </div>
+              <ul class="clean-list">
+                <li><strong>Safe HTTPS Web Lab:</strong> Enforces credential-free <code>GET</code> requests and distinguishes CORS blocks from network outages.</li>
+                <li><strong>Touch-Ready Script Studio:</strong> Designed for iPad and mobile editing without accidental code execution.</li>
+                <li><strong>Honest AI Architecture:</strong> Zero hardcoded keys; ships with local prompt drafting and proxy integration specs.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="card-header-inline">
+                <h3>Local Storage Transparency</h3>
+                <span class="badge badge-green">Privacy First</span>
+              </div>
+              <p>
+                Blueberry's Tech 2.0 has no backend database and sends zero telemetry. Your theme choice and Script Studio snippets are saved in <code>localStorage</code>, which is tied strictly to this specific browser and device.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. AI ASSISTANT WORKSPACE -->
+        <section id="view-ai-assistant" class="view-section" aria-labelledby="heading-ai" hidden>
+          <div class="section-header">
+            <h1 id="heading-ai">AI Assistant Workspace</h1>
+            <p class="section-desc">Local prompt composer and serverless integration blueprint.</p>
+          </div>
+
+          <div class="notice-banner notice-warning">
+            <strong>Local-Only Composer Mode:</strong> No backend proxy is currently connected to this static GitHub Pages deployment. Prompts composed here are formatted locally for copying into your preferred AI tool—no fake API calls are simulated.
+          </div>
+
+          <div class="card-grid two-col-wide">
+            <div class="card">
+              <h3>Prompt Composer</h3>
+              <div class="form-group">
+                <label for="ai-prompt-input">Draft Your Prompt</label>
+                <textarea id="ai-prompt-input" rows="7" placeholder="Describe your coding question, code review request, or architecture problem..."></textarea>
+              </div>
+
+              <div class="button-row">
+                <button id="ai-format-btn" class="btn btn-primary">Format Prompt Locally</button>
+                <button id="ai-copy-btn" class="btn btn-secondary">Copy Prompt</button>
+                <button id="ai-clear-btn" class="btn btn-ghost">Clear</button>
+              </div>
+
+              <div id="ai-local-output-wrap" class="output-box" hidden>
+                <div class="output-header">
+                  <span>Formatted Prompt Output (Local Preview)</span>
+                  <span id="ai-char-badge" class="badge badge-blue">0 chars</span>
+                </div>
+                <pre id="ai-local-output" class="code-block"></pre>
+              </div>
+            </div>
+
+            <div class="stack-col">
+              <div class="card">
+                <h3>Suggested Prompt Templates</h3>
+                <p class="muted-text">Tap a template to load it into the composer.</p>
+                <div class="template-list">
+                  <button class="template-btn" data-template="Review the following JavaScript snippet for edge cases, DOM XSS risks, and readability improvements. Keep suggestions concise:\n\n[Paste code here]">
+                    <strong>Code Security &amp; Quality Review</strong>
+                    <span>Check for XSS, edge cases, and clarity</span>
+                  </button>
+                  <button class="template-btn" data-template="Explain why a browser fetch() request to an HTTPS API might fail with a TypeError due to CORS, and show the exact Access-Control-Allow-Origin headers the server needs:">
+                    <strong>Debug CORS Headers</strong>
+                    <span>Troubleshoot browser preflight &amp; origin rules</span>
+                  </button>
+                  <button class="template-btn" data-template="Write a semantic, accessible HTML and vanilla CSS component for [describe component] without external libraries:">
+                    <strong>Vanilla UI Component</strong>
+                    <span>Generate zero-dependency HTML/CSS</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="card">
+                <h3>Connecting a Real AI Provider</h3>
+                <p class="muted-text">
+                  Because GitHub Pages serves public static files, <strong>never place an API key in <code>app.js</code></strong>. To enable live responses:
+                </p>
+                <ol class="clean-list numbered">
+                  <li>Deploy a serverless function (e.g., Cloudflare Worker, Vercel Function, or Netlify Function).</li>
+                  <li>Store your provider secret as an environment variable on that server (<code>AI_PROVIDER_API_KEY</code>).</li>
+                  <li>Configure your proxy to validate origins, rate-limit requests, and forward prompts to the AI provider.</li>
+                  <li>Point a custom <code>fetch()</code> adapter in your private fork to your proxy's HTTPS endpoint.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. SCRIPT STUDIO -->
+        <section id="view-script-studio" class="view-section" aria-labelledby="heading-studio" hidden>
+          <div class="section-header">
+            <h1 id="heading-studio">Script Studio</h1>
+            <p class="section-desc">Store, edit, and copy JavaScript snippets locally on this device.</p>
+          </div>
+
+          <div class="notice-banner notice-info">
+            <strong>Safety Guarantee:</strong> Script Studio is a plain-text storage editor. Pasted or saved JavaScript is <strong>never</strong> evaluated or executed inside this workspace. Snippets are stored in browser <code>localStorage</code> (specific to this browser and device).
+          </div>
+
+          <div class="studio-layout">
+            <!-- Saved Snippets List -->
+            <div class="card studio-sidebar">
+              <div class="card-header-inline">
+                <h3>Saved Snippets</h3>
+                <button id="snippet-new-btn" class="btn btn-secondary btn-sm">+ New</button>
+              </div>
+              <div id="snippet-list" class="snippet-list" role="list">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Editor Pane -->
+            <div class="card studio-editor">
+              <div class="form-row">
+                <div class="form-group flex-grow">
+                  <label for="snippet-name">Snippet Title</label>
+                  <input type="text" id="snippet-name" placeholder="e.g., Debounce Helper or DOM Query Utils" maxlength="80" />
+                </div>
+                <div class="editor-status-wrap">
+                  <span id="studio-save-status" class="muted-text">Unsaved draft</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="snippet-code">JavaScript Source (Plain Text Storage Only)</label>
+                <textarea id="snippet-code" class="code-textarea" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" placeholder="// Write or paste JavaScript here...&#10;// Code is stored safely as text and never executed here."></textarea>
+              </div>
+
+              <div class="button-row wrap">
+                <button id="snippet-save-btn" class="btn btn-primary">Save Snippet</button>
+                <button id="snippet-copy-btn" class="btn btn-secondary">Copy Code</button>
+                <button id="snippet-delete-btn" class="btn btn-danger" disabled>Delete Snippet</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. BOOKMARKLETS LIBRARY -->
+        <section id="view-bookmarklets" class="view-section" aria-labelledby="heading-bookmarklets" hidden>
+          <div class="section-header">
+            <h1 id="heading-bookmarklets">Bookmarklets Library</h1>
+            <p class="section-desc">Audited, read-only accessibility and page-inspection utilities.</p>
+          </div>
+
+          <div class="card install-guide-card">
+            <h3>How to Manually Install a Bookmarklet</h3>
+            <ol class="clean-list numbered">
+              <li>Click <strong>Copy Bookmarklet Code</strong> on any tool below.</li>
+              <li>Open your browser's Bookmarks Bar or Bookmarks Manager (on iPad/Safari, bookmark any page first, then tap <strong>Edit</strong>).</li>
+              <li>Create a new bookmark, give it a clear name (e.g., <em>Reading Width</em>), and paste the copied <code>javascript:...</code> code into the <strong>URL / Address</strong> field.</li>
+              <li>Tap the bookmark while viewing any standard webpage to toggle the helper.</li>
+            </ol>
+            <p class="muted-text small-note">
+              Note: All bookmarklets here run locally on your current tab's visual DOM only. They do not transmit data, bypass logins, or interact with external servers.
+            </p>
+          </div>
+
+          <div id="bookmarklets-grid" class="card-grid two-col">
+            <!-- Populated safely by app.js -->
+          </div>
+        </section>
+
+        <!-- 5. WEB LAB -->
+        <section id="view-web-lab" class="view-section" aria-labelledby="heading-weblab" hidden>
+          <div class="section-header">
+            <h1 id="heading-weblab">Web Lab — Safe HTTPS API Explorer</h1>
+            <p class="section-desc">Test public, read-only HTTPS endpoints directly from your browser.</p>
+          </div>
+
+          <div class="card">
+            <form id="weblab-form" class="weblab-form" novalidate>
+              <div class="form-group flex-grow">
+                <label for="weblab-url">Public HTTPS Endpoint URL (<code>GET</code> only, credentials omitted)</label>
+                <div class="input-action-row">
+                  <input type="url" id="weblab-url" placeholder="https://api.github.com/zen" required />
+                  <button type="submit" id="weblab-send-btn" class="btn btn-primary">Send GET Request</button>
+                </div>
+              </div>
+            </form>
+
+            <div class="sample-endpoints">
+              <span class="muted-text">Public test endpoints:</span>
+              <button type="button" class="chip-btn" data-url="https://api.github.com/zen">GitHub Zen</button>
+              <button type="button" class="chip-btn" data-url="https://httpbin.org/get">httpbin /get</button>
+              <button type="button" class="chip-btn" data-url="https://jsonplaceholder.typicode.com/todos/1">JSONPlaceholder Todo</button>
+            </div>
+
+            <div class="weblab-guardrails">
+              <span><strong>Guardrails:</strong> HTTPS only • <code>GET</code> method only • <code>credentials: 'omit'</code> • No custom headers or auth tokens • Only test public APIs or endpoints you have permission to inspect.</span>
+            </div>
+          </div>
+
+          <!-- Response Output -->
+          <div id="weblab-result-card" class="card" hidden>
+            <div class="result-meta-bar">
+              <div class="meta-item">
+                <span class="meta-label">Status</span>
+                <span id="weblab-status" class="badge badge-blue">—</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Duration</span>
+                <span id="weblab-duration" class="meta-value">—</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Content-Type</span>
+                <span id="weblab-content-type" class="meta-value">—</span>
+              </div>
+            </div>
+
+            <div id="weblab-alert" class="notice-banner" hidden></div>
+
+            <div class="output-header">
+              <span>Response Body (Truncated at 15,000 characters)</span>
+              <button id="weblab-copy-btn" class="btn btn-secondary btn-sm">Copy Output</button>
+            </div>
+            <pre id="weblab-response-body" class="code-block"></pre>
+          </div>
+
+          <!-- CORS Educational Card -->
+          <div class="card">
+            <h3>Understanding CORS vs. Offline Servers</h3>
+            <p>
+              When you fetch a URL in Web Lab, your browser enforces <strong>Cross-Origin Resource Sharing (CORS)</strong>. If a request fails with a network/CORS error:
+            </p>
+            <ul class="clean-list">
+              <li><strong>It does NOT prove the server is down:</strong> The server may be online and returning data, but without an <code>Access-Control-Allow-Origin</code> header allowing browser scripts to read it.</li>
+              <li><strong>No CORS bypass proxies:</strong> Web Lab intentionally connects directly from your browser without third-party relay proxies, keeping your requests transparent and respecting site origin policies.</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6. GAMES -->
+        <section id="view-games" class="view-section" aria-labelledby="heading-games" hidden>
+          <div class="section-header">
+            <h1 id="heading-games">Mini-Games</h1>
+            <p class="section-desc">Two lightweight browser games for a quick cognitive break.</p>
+          </div>
+
+          <div class="card-grid two-col">
+            <!-- Game 1: Memory Matrix -->
+            <div class="card game-card">
+              <div class="card-header-inline">
+                <h3>Memory Matrix</h3>
+                <span id="matrix-level-badge" class="badge badge-blue">Round 1</span>
+              </div>
+              <p class="muted-text">Watch the highlighted tiles, then tap them back in any order.</p>
+
+              <div class="game-stats">
+                <span>Score: <strong id="matrix-score">0</strong></span>
+                <span>Best: <strong id="matrix-best">0</strong></span>
+                <span id="matrix-status" class="game-status-text">Press Start to play</span>
+              </div>
+
+              <div id="matrix-grid" class="matrix-grid" role="group" aria-label="Memory Matrix 4 by 4 Grid">
+                <!-- 16 buttons generated by JS -->
+              </div>
+
+              <div class="button-row">
+                <button id="matrix-start-btn" class="btn btn-primary">Start Game</button>
+                <button id="matrix-reset-btn" class="btn btn-secondary">Reset</button>
+              </div>
+            </div>
+
+            <!-- Game 2: Reflex Target -->
+            <div class="card game-card">
+              <div class="card-header-inline">
+                <h3>Reflex Target</h3>
+                <span id="reflex-timer-badge" class="badge badge-green">15.0s</span>
+              </div>
+              <p class="muted-text">Tap the target node as fast as you can before the 15-second clock runs out.</p>
+
+              <div class="game-stats">
+                <span>Hits: <strong id="reflex-score">0</strong></span>
+                <span>Best: <strong id="reflex-best">0</strong></span>
+                <span id="reflex-status" class="game-status-text">Ready</span>
+              </div>
+
+              <div id="reflex-arena" class="reflex-arena" aria-label="Reflex Target Play Area">
+                <button id="reflex-target" class="reflex-target" type="button" hidden aria-label="Tap target">HIT</button>
+                <span id="reflex-prompt" class="arena-placeholder">Press Start Round</span>
+              </div>
+
+              <div class="button-row">
+                <button id="reflex-start-btn" class="btn btn-primary">Start Round</button>
+                <button id="reflex-reset-btn" class="btn btn-secondary">Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. UTILITIES -->
+        <section id="view-utilities" class="view-section" aria-labelledby="heading-utilities" hidden>
+          <div class="section-header">
+            <h1 id="heading-utilities">Utilities</h1>
+            <p class="section-desc">Everyday text inspection and deep-work timing tools.</p>
+          </div>
+
+          <div class="card-grid two-col">
+            <!-- Utility 1: Text Counter -->
+            <div class="card">
+              <div class="card-header-inline">
+                <h3>Text, Word &amp; Line Counter</h3>
+                <button id="counter-clear-btn" class="btn btn-secondary btn-sm">Clear</button>
+              </div>
+              <div class="form-group">
+                <label for="counter-input">Input Text</label>
+                <textarea id="counter-input" rows="8" placeholder="Paste or type text here to inspect live metrics..."></textarea>
+              </div>
+
+              <div class="metrics-grid">
+                <div class="metric-tile">
+                  <span id="stat-words" class="metric-number">0</span>
+                  <span class="metric-label">Words</span>
+                </div>
+                <div class="metric-tile">
+                  <span id="stat-chars" class="metric-number">0</span>
+                  <span class="metric-label">Characters</span>
+                </div>
+                <div class="metric-tile">
+                  <span id="stat-chars-nospace" class="metric-number">0</span>
+                  <span class="metric-label">No Spaces</span>
+                </div>
+                <div class="metric-tile">
+                  <span id="stat-lines" class="metric-number">0</span>
+                  <span class="metric-label">Lines</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Utility 2: Focus Timer -->
+            <div class="card timer-card">
+              <div class="card-header-inline">
+                <h3>Focus Timer</h3>
+                <span id="timer-mode-badge" class="badge badge-purple">Focus Session</span>
+              </div>
+
+              <div class="timer-presets">
+                <button class="chip-btn active" data-minutes="25" data-label="Focus Session">25m Focus</button>
+                <button class="chip-btn" data-minutes="5" data-label="Short Break">5m Break</button>
+                <button class="chip-btn" data-minutes="15" data-label="Long Break">15m Break</button>
+              </div>
+
+              <div id="timer-display" class="timer-display" aria-live="off">25:00</div>
+              <p id="timer-message" class="muted-text center-text">Select a preset and press Start.</p>
+
+              <div class="button-row center-row">
+                <button id="timer-start-btn" class="btn btn-primary">Start</button>
+                <button id="timer-pause-btn" class="btn btn-secondary" disabled>Pause</button>
+                <button id="timer-reset-btn" class="btn btn-ghost">Reset</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SETTINGS -->
+        <section id="view-settings" class="view-section" aria-labelledby="heading-settings" hidden>
+          <div class="section-header">
+            <h1 id="heading-settings">Settings &amp; About</h1>
+            <p class="section-desc">Manage appearance, local browser data, and workspace details.</p>
+          </div>
+
+          <div class="card-grid two-col">
+            <div class="card">
+              <h3>Appearance</h3>
+              <p class="muted-text">Choose your preferred color scheme. Saved locally on this device.</p>
+              <div class="button-row">
+                <button id="settings-theme-dark" class="btn btn-secondary">Dark Navy Theme</button>
+                <button id="settings-theme-light" class="btn btn-secondary">Crisp Light Theme</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>Local Data Management</h3>
+              <p class="muted-text">
+                All snippets, high scores, and preferences are stored strictly in this browser's <code>localStorage</code>. Clearing data resets the workspace on this device only.
+              </p>
+              <div class="button-row">
+                <button id="clear-data-btn" class="btn btn-danger">Clear All Local Workspace Data</button>
+              </div>
+              <p id="clear-data-feedback" class="muted-text small-note" aria-live="polite"></p>
+            </div>
+
+            <div class="card full-span">
+              <h3>About Blueberry's Tech 2.0</h3>
+              <p>
+                Built as a clean, static developer hub designed for GitHub Pages. Engineered with vanilla HTML5, CSS3, and ES6+ JavaScript—requiring zero build pipelines, zero trackers, and zero paid subscriptions.
+              </p>
+              <div class="status-row-group">
+                <div class="status-row">
+                  <span class="status-label">Version</span>
+                  <span class="status-value">2.0.0 (Static Release)</span>
+                </div>
+                <div class="status-row">
+                  <span class="status-label">Architecture</span>
+                  <span class="status-value">Vanilla HTML / CSS / JS (No Bundler)</span>
+                </div>
+                <div class="status-row">
+                  <span class="status-label">Security Model</span>
+                  <span class="status-value">Safe DOM APIs, No eval(), HTTPS-only Web Lab</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Notification Region -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- Clipboard Fallback Modal (Shown if navigator.clipboard fails or is blocked) -->
+  <div id="clipboard-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="clipboard-modal-title">
+    <div class="modal-card">
+      <div class="card-header-inline">
+        <h3 id="clipboard-modal-title">Manual Copy Fallback</h3>
+        <button id="clipboard-modal-close" class="icon-btn" aria-label="Close copy dialog">✕</button>
+      </div>
+      <p class="muted-text">Automatic clipboard access was blocked by your browser context. Select and copy the text below manually:</p>
+      <textarea id="clipboard-fallback-text" class="code-textarea" rows="6" readonly></textarea>
+      <div class="button-row">
+        <button id="clipboard-select-all" class="btn btn-primary">Select All Text</button>
+        <button id="clipboard-modal-done" class="btn btn-secondary">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
